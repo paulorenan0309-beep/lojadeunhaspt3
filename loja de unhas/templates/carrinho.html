@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Carrinho</title>
+
+<style>
+body{
+    font-family: Arial;
+    background-color:#ffe4ec;
+    margin:0;
+    padding:0;
+}
+
+.topo{
+    background:#92637b;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+.container{
+    max-width:800px;
+    margin:20px auto;
+}
+
+.card{
+    background:white;
+    padding:15px;
+    margin:10px 0;
+    border-radius:10px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.nome{
+    font-weight:bold;
+}
+
+.botoes button{
+    margin:0 3px;
+    padding:5px 10px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.mais{
+    background:green;
+    color:white;
+}
+
+.menos{
+    background:orange;
+    color:white;
+}
+
+.remover{
+    background:red;
+    color:white;
+}
+
+.footer{
+    text-align:center;
+    margin-top:20px;
+}
+
+.total{
+    font-size:20px;
+    font-weight:bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="topo">
+    <h1>Seu Carrinho 🛒</h1>
+</div>
+
+<div class="container">
+
+{% for item in carrinho %}
+<div class="card">
+
+    <div>
+        <div class="nome">{{item.nome}}</div>
+        <div>R$ {{item.preco}} x {{item.quantidade}}</div>
+    </div>
+
+    <div class="botoes">
+        <button class="mais" onclick="alterarQtd({{item.id}}, {{item.quantidade + 1}})">+</button>
+        <button class="menos" onclick="alterarQtd({{item.id}}, {{item.quantidade - 1}})">-</button>
+        <button class="remover" onclick="removerItem({{item.id}})">X</button>
+    </div>
+
+</div>
+{% endfor %}
+
+<div class="footer">
+
+    <!-- ✅ TOTAL CORRETO -->
+    <p class="total">
+        Total: R$ {{ total }}
+    </p>
+
+    <button onclick="irPagamento()" style="
+        background:#d63384;
+        color:white;
+        padding:10px 20px;
+        border:none;
+        border-radius:8px;
+        cursor:pointer;
+    ">
+        Ir para pagamento 💳
+    </button>
+
+    <br><br>
+
+    <a href="/produtos">⬅ Voltar</a>
+
+</div>
+
+</div>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
